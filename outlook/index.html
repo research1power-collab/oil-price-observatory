@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>WTI 原油月均價展望｜油價觀測室</title>
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem('oil-pub-theme') === 'light' ? 'light' : 'dark'; } catch (_) {}</script>
+  <link rel="stylesheet" href="outlook.css">
+  <script defer src="outlook.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳至原油展望</a>
+  <header>
+    <div class="bar shell">
+      <a href="../" class="brand" aria-label="返回油價觀測室"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>油價觀測室</a>
+      <a class="back" href="../">行情總覽<span aria-hidden="true"> ↗</span></a>
+      <button type="button" id="theme" aria-pressed="true">切換淺色</button>
+    </div>
+  </header>
+  <main class="shell" id="main">
+    <div class="mast">
+      <div><p class="eyebrow"><span class="index-line" aria-hidden="true"></span> WTI <span class="slash" aria-hidden="true">/</span> 美國庫欣</p>
+        <h1>原油月均價展望</h1></div>
+      <div class="mast-meta"><span id="data-status" role="status">正在取得最新展望…</span><span id="checked"></span></div>
+    </div>
+    <section id="error" class="notice" hidden aria-live="polite"><span id="error-message"></span><button id="retry" type="button">重新取得</button></section>
+    <noscript><p>請啟用 JavaScript 以查詢行情展望。</p></noscript>
+    <div id="app" hidden>
+      <section class="lookup" aria-label="查詢展望期別">
+        <div class="views">
+          <div class="mode switch" role="group" aria-label="資料類別">
+            <button type="button" id="mode-issued" aria-pressed="true">已發展望</button><button type="button" id="mode-backtest" aria-pressed="false">歷史模擬</button>
+          </div>
+          <button id="playback" type="button" aria-pressed="false">▶ 播放近 12 期</button>
+          <span id="play-status" role="status"></span>
+        </div>
+        <div class="query">
+          <label for="year">預測年月</label>
+          <select id="year" aria-label="預測年份"></select><select id="month" aria-label="預測月份"></select>
+          <span id="issue-part" hidden><label for="issue">發布時間</label> <select id="issue"></select></span>
+          <button type="button" id="latest">回最新</button>
+        </div>
+      </section>
+      <div class="period"><h2 id="target-label"></h2><span id="record-kind"></span><button type="button" id="share">複製此期網址</button><span id="share-status" role="status"></span><input type="text" id="share-url" aria-label="此期展望網址" readonly hidden></div>
+      <section class="quotes" aria-label="月均價估計，單位美元每桶">
+        <article class="quote primary"><h3><span class="key spot"></span>現貨基準估值</h3>
+          <p class="readout"><strong id="spot-value"></strong><span>美元／桶</span></p><p class="note" id="spot-note"></p></article>
+        <article class="quote"><h3><span class="key xgb"></span>XGBoost 預測</h3>
+          <p class="readout"><strong id="xgb-value"></strong><span>美元／桶</span></p><p class="note" id="xgb-note"></p></article>
+        <article class="quote interval"><h3><span class="key band"></span>現貨基準參考範圍</h3>
+          <p class="readout range"><strong id="range-value"></strong><span>美元／桶</span></p><p class="note" id="range-note"></p></article>
+      </section>
+      <div class="analysis-grid">
+        <section class="panel chart-panel" aria-labelledby="chart-title">
+          <div class="panel-heading"><div><p class="section-tag">WTI ／ 美元每桶</p><h2 id="chart-title">月均價走勢</h2></div>
+            <div class="switch windows" role="group" aria-label="圖表期間"><button id="window-6" type="button">6 月</button><button id="window-12" type="button" aria-pressed="true">12 月</button><button id="window-24" type="button">24 月</button></div>
+          </div>
+          <div class="legend" aria-hidden="true"><span><i class="key actual"></i>已公布均價</span><span><i class="key spot"></i>現貨基準</span><span><i class="key xgb"></i>XGBoost</span><span><i class="key band"></i>參考範圍</span></div>
+          <svg id="chart" tabindex="0" role="group" aria-labelledby="chart-title" aria-describedby="chart-instruction chart-detail"></svg>
+          <div class="chart-inspect"><span id="chart-detail" aria-live="polite" aria-atomic="true"></span><span id="chart-instruction">點選月份，或用 ← → 查值</span></div>
+          <details id="details"><summary>查看圖表數值</summary>
+            <div class="table-wrap"><table><caption>目前圖表區間，美元／桶</caption><thead><tr><th scope="col">月份</th><th scope="col">已公布均價</th><th scope="col">現貨基準</th><th scope="col">XGBoost</th></tr></thead><tbody id="chart-table"></tbody></table></div>
+          </details>
+        </section>
+        <aside class="panel reading" aria-labelledby="reading-title"><p class="section-tag">本期解讀</p><h2 id="reading-title">和實際油價對照</h2>
+          <div class="insight"><strong id="insight-value"></strong><p id="insight-note"></p></div>
+          <dl class="facts"><div><dt id="date-term">發布時間</dt><dd id="record-date"></dd></div><div><dt>WTI 行情截至</dt><dd id="wti-date"></dd></div><div id="brent-fact"><dt>Brent 行情截至</dt><dd id="brent-date"></dd></div><div><dt>目標月實績</dt><dd id="outcome"></dd></div></dl>
+        </aside>
+      </div>
+      <section class="history panel" aria-labelledby="score-title">
+        <div><p class="section-tag">準確度</p><h2 id="score-title">過去通常差多少？</h2><p id="sample" class="note"></p></div>
+        <div class="score"><h3>現貨基準平均誤差</h3><p><strong id="spot-score"></strong> 美元／桶</p></div>
+        <div class="score"><h3>XGBoost 平均誤差</h3><p><strong id="xgb-score"></strong> 美元／桶</p></div>
+      </section>
+      <details class="method"><summary>展望怎麼算？</summary>
+        <p>目標是美國庫欣 WTI 現貨的下個日曆月平均價。現貨基準沿用最近取得的 WTI 日價；XGBoost 則由歷史行情學習價格變化。參考範圍取自現貨基準過去的誤差，實際價格也可能落在範圍之外。</p>
+        <p>「已發展望」保存當時真正發布的數值；「歷史模擬」用歷史資料模擬當時可做的預估。平均誤差為預估值與當月實際均價差額的絕對值取平均。實績以 EIA 最新公布的月均價對照。</p>
+      </details>
+    </div>
+    <footer><span>資料來源　美國能源資訊署 EIA</span><a href="https://www.eia.gov/dnav/pet/hist/rwtcd.htm">WTI 日價 ↗</a><a href="https://www.eia.gov/dnav/pet/hist/rbrted.htm">Brent 日價 ↗</a><a href="https://www.eia.gov/dnav/pet/hist/rwtcm.htm">WTI 月均價 ↗</a></footer>
+  </main>
+</body>
+</html>

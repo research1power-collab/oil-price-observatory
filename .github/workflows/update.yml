@@ -5,6 +5,7 @@ on:
     branches: [main]
   schedule:
     - cron: '20 1,9 * * *'
+    - cron: '20 0,2-8,10-23 * * *'
   workflow_dispatch:
 
 permissions: {}
@@ -14,9 +15,11 @@ concurrency:
 
 jobs:
   refresh:
-    if: github.event_name != 'push' && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    outputs:
+      snapshot: ${{ steps.persist.outputs.snapshot }}
     permissions:
       contents: write
     steps:
@@ -26,15 +29,23 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+          cache: pip
       - name: 安裝資料讀取套件
         run: python -m pip install -r requirements.txt
       - name: 更新 EIA 與中油公告
+        if: github.event.schedule != '20 0,2-8,10-23 * * *'
         run: python pipeline/fetch_public.py
+      - name: 查詢最新原油行情
+        if: github.event.schedule == '20 0,2-8,10-23 * * *'
+        run: python pipeline/fetch_public.py --forecast-sources-only
+      - name: 訓練並更新 WTI 次月展望
+        run: python pipeline/forecast_wti.py
       - name: 產生單檔展示頁
         run: python pipeline/build_page.py
       - name: 保存本期行情與歷史
+        id: persist
         run: |
-          git add -- index.html state/public_data.json state/fetch_log.json \
+          git add -- index.html state/public_data.json state/fetch_log.json state/forecast.json \
             state/cpc_marine_history.csv state/cpc_marine_ports_history.csv state/cpc_retail_history.csv \
             state/raw/RWTCd.xls state/raw/RWTCm.xls state/raw/RBRTEd.xls state/raw/WCESTUS1w.xls \
             state/raw/cpc_marine.json state/raw/cpc_retail.json
@@ -44,12 +55,10 @@ jobs:
             git commit -m "更新公開行情 $(TZ=Asia/Taipei date +%F)"
             git push origin HEAD:main
           fi
+          echo "snapshot=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
   build:
     needs: refresh
-    if: >-
-      always() && !cancelled() && github.ref == 'refs/heads/main' &&
-      (needs.refresh.result == 'success' || github.event_name == 'push')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -57,7 +66,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ needs.refresh.outputs.snapshot }}
           persist-credentials: false
       - name: 組成網站
         run: python3 pipeline/build_page.py --site _site
