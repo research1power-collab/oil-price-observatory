@@ -1,0 +1,31 @@
+#market-controls, #market-records { grid-column: 1 / -1; min-width: 0; }
+.market-panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 1.1rem 1.4rem; }
+.market-picks, .market-dates, .market-presets, .market-table-actions { display: flex; flex-wrap: wrap; gap: .45rem .7rem; align-items: end; }
+.market-picks { justify-content: space-between; gap: .75rem 1.4rem; }
+.market-dates label { display: grid; gap: .2rem; font-size: .85rem; font-weight: 700; color: var(--dim); }
+.market-dates input, .market-dates select { font: inherit; font-size: .95rem; color: var(--text); background: var(--bar); border: 1px solid var(--line); border-radius: 6px; padding: .4rem .6rem; min-width: 0; height: 2.5rem; }
+.market-presets { gap: .32rem; align-items: center; }
+.market-presets button, .market-table-actions button { min-height: 2.4rem; padding-inline: .7rem; }
+.market-presets .btn[aria-pressed="true"] { background: var(--card2); box-shadow: inset 0 -2px 0 var(--accent); }
+.market-readout, #market-summary { font-size: .88rem; color: var(--dim); font-variant-numeric: tabular-nums; }
+#market-summary { margin-top: .65rem; }
+.market-empty { padding: 1rem .2rem; color: var(--dim); }
+.market-readout { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.market-table-actions { align-items: center; margin: .5rem 0; }
+.market-table-actions span { color: var(--dim); font-size: .9rem; }
+#market-records details { margin-bottom: 1rem; }
+#market-records summary { cursor: pointer; color: var(--text); font-weight: 700; }
+.market-table-scroll { max-width: 100%; overflow-x: auto; }
+#market-table { width: 100%; border-collapse: collapse; font-size: .92rem; font-variant-numeric: tabular-nums; }
+#market-table th, #market-table td { text-align: right; border-bottom: 1px solid var(--line); padding: .4rem .45rem; white-space: nowrap; }
+#market-table th:first-child, #market-table td:first-child { text-align: left; }
+#market-table th { color: var(--dim); }
+.market-panel button:disabled { opacity: .52; cursor: default; }
+#market-controls :focus-visible, #market-records :focus-visible { outline: 3px solid var(--warm); outline-offset: 2px; }
+.market-panel .market-empty { padding-bottom: 0; }
+@media(max-width: 640px) {
+  .market-panel { padding: .9rem; }
+  .market-dates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .market-dates label:first-child { grid-column: 1 / -1; }
+  .market-dates select, .market-dates input { width: 100%; }
+}

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="dark" data-size="normal"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>油價觀測室｜國際原油與台灣牌價</title><style>@@STYLE@@</style></head>
+<body><a href="#content" class="skip">跳至內容</a>
+<header class="top"><div class="head">
+ <div class="identity"><span class="emblem" aria-hidden="true"><i></i><i></i><i></i></span><b>油價觀測室</b></div>
+ <div class="actions"><button id="size" class="btn" aria-pressed="false">大字</button><button id="present" class="btn">全螢幕</button><button id="theme" class="btn"></button></div>
+</div>
+<nav class="jump" aria-label="頁內導覽"><div class="jump-in">
+ <a href="#sec-key">行情摘要</a><a href="#sec-world">原油比較</a><a href="#sec-marine">船燃比價</a><a href="#sec-terrain">歷年月均價</a><a href="#sec-stock">美國庫存</a><a href="#sec-tw">台灣牌價</a><a href="#sec-src">資料來源</a>
+</div></nav></header>
+<main id="content" class="shell">
+ <section class="intro">
+  <h1>國際原油與台灣牌價</h1>
+  <div class="quick-links"><a href="#sec-world">比較 WTI 與 Brent <span aria-hidden="true">↗</span></a><a href="#sec-marine">比較各港船燃 <span aria-hidden="true">↗</span></a></div>
+ </section>
+
+ <section class="answers" id="sec-key" aria-label="重點">
+  <article class="answer">
+   <p class="q">WTI 西德州原油現貨</p>
+   <p class="big"><strong id="aWti"></strong><span>美元／桶</span></p>
+   <p class="say" id="aWtiSay"></p>
+   <p class="src" id="aWtiSrc"></p>
+  </article>
+  <article class="answer">
+   <p class="q">WTI 在近十年的位置</p>
+   <p class="big"><strong id="aRank"></strong><span id="aRankUnit"></span></p>
+   <p class="say" id="aRankSay"></p>
+   <p class="src" id="aRankSrc"></p>
+  </article>
+  <article class="answer">
+   <p class="q">中油 95 無鉛汽油</p>
+   <p class="big"><strong id="aTw"></strong><span>元／公升</span></p>
+   <p class="say" id="aTwSay"></p>
+   <p class="src" id="aTwSrc"></p>
+  </article>
+  <article class="answer">
+   <p class="q"><a href="#sec-marine" data-marine-grade="MF-180">高雄港 MF-180 船燃 <span aria-hidden="true">↗</span></a></p>
+   <p class="big"><strong id="aCpc"></strong><span>美元／公噸</span></p>
+   <p class="say" id="aCpcSay"></p>
+   <p class="src" id="aCpcSrc"></p>
+  </article>
+ </section>
+
+ <section class="card terrain-card" id="sec-terrain">
+  <div class="card-head">
+   <div><h2>WTI 歷年月均價地形</h2><p class="sub" id="terrainSub">每根柱子代表一個月。柱子越高、顏色越暖，月均價越高。拖曳旋轉，點選柱子查價。</p></div>
+   <div class="seg" id="range" role="group" aria-label="年份範圍"><button data-range="10">近 10 年</button><button data-range="2000">2000 年起</button><button data-range="all">1986 年起</button></div>
+  </div>
+  <div class="terrain-body">
+   <div id="terrain" class="terrain"></div>
+   <aside class="readout" aria-live="polite">
+    <p class="r-label">選取月份</p>
+    <p class="r-month" id="rMonth"></p>
+    <p class="r-price"><strong id="rPrice"></strong><span>美元／桶</span></p>
+    <p class="r-say" id="rSay"></p>
+    <div class="marks" id="marks"></div>
+    <div class="scale"><span id="scaleLo"></span><i id="scaleBar"></i><span id="scaleHi"></span></div>
+   </aside>
+  </div>
+ </section>
+
+ <section class="two" id="sec-world">
+  <div id="market-controls"></div>
+  <article class="card">
+   <div class="card-head"><div><h2>國際原油現貨日價</h2><p class="sub">美元／桶</p></div></div>
+   <div id="daily" class="chartbox"></div>
+   <div class="legend"><span><i class="ln wti"></i>WTI 西德州</span><span><i class="ln brent"></i>Brent 布蘭特</span></div>
+  </article>
+  <article class="card spread">
+   <h2>Brent－WTI 現貨價差</h2>
+   <p class="big"><strong id="spNow"></strong><span>美元／桶</span></p>
+   <p class="say" id="spSay"></p>
+   <div id="spChart" class="chartbox"></div>
+   <p class="src" id="spSrc"></p>
+  </article>
+  <div id="market-records"></div>
+ </section>
+
+ <section class="card" id="sec-stock">
+  <div class="card-head"><div><h2>美國商業原油庫存</h2><p class="sub">實線為每週庫存，陰影為過去五年同週的最低至最高庫存。</p></div>
+   <div class="stock-now"><p class="big"><strong id="stNow"></strong><span>百萬桶</span></p><p class="say" id="stSay"></p></div></div>
+  <div id="stock" class="chartbox"></div>
+  <div class="legend"><span><i class="ln wti"></i>每週庫存</span><span><i class="ln avg"></i>過去五年同週平均</span><span><i class="box band"></i>過去五年同週範圍</span></div>
+  <p class="src" id="stSrc"></p>
+ </section>
+
+ <section class="card" id="sec-tw">
+  <div class="card-head"><div><h2>台灣中油公告牌價</h2></div></div>
+  <h3 class="minor">中油自營站汽柴油</h3>
+  <div class="retail" id="retail"></div>
+  <p class="src" id="retailNote"></p>
+  <h3 class="minor">高雄港各油品最新現貨牌價</h3>
+  <div class="grades" id="grades"></div>
+  <p class="src">圖中各點為留有公告的生效日，兩點之間可能另有調價。</p>
+ </section>
+
+ <section class="card" id="sec-marine">
+  <div class="card-head"><div><h2>各港船燃比價</h2><p class="sub">中油國際線船舶燃油牌價，單位為美元／公噸。</p></div></div>
+  <div class="port-overview">
+   <div><div id="port-globe"></div><p class="src">點選港名切換基準港，拖曳可旋轉地圖。各港顯示所選期間最近一期牌價，花蓮與蘇澳共用同一牌價。</p></div>
+   <aside id="port-quote" aria-live="polite"><h3 id="quote-title">所選港口牌價</h3><p class="src" id="quote-description"></p><p class="big"><strong id="quote-price"></strong><span>美元／公噸</span></p><p class="src" id="quote-date"></p>
+    <label for="bunker-quantity">加油量（公噸）</label><input type="number" id="bunker-quantity" min="0" step="any" value="1000" inputmode="decimal">
+    <p class="src">按所選牌價估算油款（美元）</p><output id="bunker-total" for="bunker-quantity">—</output>
+   </aside>
+  </div>
+  <div id="marine-explorer"></div>
+ </section>
+
+ <section class="card sources" id="sec-src">
+  <h2>資料來源</h2>
+  <ul id="sources"></ul>
+  <p class="src">港口位置取自<a href="https://www.twport.com.tw/zh-tw/business/Guide?a=110" target="_blank" rel="noreferrer">臺灣港務公司</a>，海岸線取自 Natural Earth。</p>
+  <p class="sub">國際行情取自美國能源資訊署（EIA）。中油牌價依政府資料開放授權條款第 1 版使用。最近查詢時間為 <span id="built"></span>。</p>
+ </section>
+</main>
+<footer><div class="shell foot"><b>油價觀測室</b><a href="#sec-key">返回行情摘要 ↑</a></div></footer>
+<script id="pubData" type="application/json">@@DATA@@</script>
+<script id="landData" type="application/json">@@LAND@@</script>
+<!-- @@LICENSE@@ --><script>@@THREE@@</script><script>@@TERRAIN@@</script><script>@@GLOBE@@</script><script>@@MARKET_FILTERS@@</script><script>@@APP@@</script><script>@@MARINE_FILTERS@@</script><script>@@PORT_MAP@@</script></body></html>

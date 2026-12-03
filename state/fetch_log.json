@@ -1,0 +1,38 @@
+{
+ "wti_daily": {
+  "tried_at": "2026-12-02T23:06:07+08:00",
+  "ok_at": "2026-12-02T23:06:07+08:00",
+  "sha256": "14ad9c3f78c0c82e5e03d78e721e3ab41cce62e18f9ead745bfbdfbb598b9309",
+  "error": ""
+ },
+ "wti_monthly": {
+  "tried_at": "2026-12-02T23:06:07+08:00",
+  "ok_at": "2026-12-02T23:06:07+08:00",
+  "sha256": "22d0988b5b1ef7f3044037519ae582f0ec34cf610f16a1192b536c78f932b835",
+  "error": ""
+ },
+ "brent_daily": {
+  "tried_at": "2026-12-02T23:06:07+08:00",
+  "ok_at": "2026-12-02T23:06:07+08:00",
+  "sha256": "82ef9d6f48fbcce031f168a61c235e9b6cf5ce57c07a8f7bd201a30d7d85c0fb",
+  "error": ""
+ },
+ "us_stocks": {
+  "tried_at": "2026-12-02T23:06:07+08:00",
+  "ok_at": "2026-12-02T23:06:07+08:00",
+  "sha256": "9561d778db939bc60cbe2dbc56aa30f8691b1796c481df5be38085e842067d99",
+  "error": ""
+ },
+ "cpc_marine": {
+  "tried_at": "2026-12-02T23:06:07+08:00",
+  "ok_at": "2026-12-02T23:06:07+08:00",
+  "sha256": "328ce032fc2afc400c30e2ebf31651d927bf403dda2db97258473e2341569ef1",
+  "error": ""
+ },
+ "cpc_retail": {
+  "tried_at": "2026-12-02T23:06:07+08:00",
+  "ok_at": "2026-12-02T23:06:07+08:00",
+  "sha256": "f0f43c031aaed4f12e7ba0e447c7cac1a5f1eda12ebfde6e0781edc2c48797eb",
+  "error": ""
+ }
+}
