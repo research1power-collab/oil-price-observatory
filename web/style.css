@@ -110,6 +110,7 @@ main section[id]{scroll-margin-top:7.5rem}
 .quick-links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
 .quick-links a{padding:.45rem .85rem;border:1px solid var(--line);border-radius:8px;background:var(--card2);font-weight:650;text-decoration:none}
 .quick-links a:hover,.quick-links a:focus-visible{border-color:var(--accent)}
+.quick-links .outlook-link{background:var(--accent);border-color:var(--accent);color:var(--bg)}
 .quick-links span{margin-left:.3rem}
 .answer .q a,.grade h4 a{color:inherit;text-decoration:underline;text-underline-offset:.22em;text-decoration-color:var(--line)}
 .port-overview{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:1.2rem;margin-bottom:1.2rem}
