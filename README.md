@@ -11,11 +11,9 @@
 
 ## 自動更新
 
-[WTI 次月展望](https://research1power-collab.github.io/oil-price-observatory/outlook/) 顯示下一個曆月的 WTI 平均現貨價估計。可查歷次發報與公布後的實績，亦可查相同條件的歷史模擬。現貨延續估計與 XGBoost 都以美元／桶呈現。
+GitHub Actions 每日台北時間 09:20、17:20 排程查詢六項公開來源，保存歷史紀錄並部署至 GitHub Pages。各來源的公告生效日與最近查詢時間可在展示頁查看。來源暫時無法取得時，頁面會標示狀態並沿用先前已驗證的公告。GitHub 排程實際啟動時間可能稍晚。
 
-GitHub Actions 排定每小時第 20 分查詢 EIA 的兩個原油日價及 WTI 月均價，每日台北時間 09:20、17:20 同時查詢全部六項來源。排程可能排隊。網站可隨時查看最近一次成功發布，各來源按其公告頻率更新。每筆預測保留發報時讀到的行情日期、目標月份及估值。歷史模擬使用現有版本的 EIA 歷史資料。
-
-推送至 `main` 或在 Actions 手動執行「更新行情與發布網站」都會跑完整流程。資料與展示頁在同一次成功執行時發布至 GitHub Pages。資料來源、實際查詢時間與預測發報時間可在網站查看。
+推送至 `main` 會發布目前收錄的行情。需要立即抓取資料時，可在 Actions 中選擇「更新行情與發布網站」，從 `main` 執行 Run workflow。網站的 Pages 發布來源使用 GitHub Actions。
 
 ## 本機使用
 
@@ -24,8 +22,5 @@ GitHub Actions 排定每小時第 20 分查詢 EIA 的兩個原油日價及 WTI 
 ```sh
 python -m pip install -r requirements.txt
 python pipeline/fetch_public.py
-python pipeline/forecast_wti.py
 python pipeline/build_page.py
 ```
-
-要預覽含查詢功能的預測頁，在儲存庫目錄執行 `python -m http.server 8000`，以瀏覽器開啟 `http://localhost:8000/outlook/`。

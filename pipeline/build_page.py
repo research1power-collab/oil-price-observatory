@@ -36,16 +36,4 @@ for target in [out] + ([site / 'index.html'] if site else []):
     tmp = target.with_suffix('.tmp'); tmp.write_bytes(html); os.replace(tmp, target)
 if site:
     (site / 'THREE-LICENSE.txt').write_bytes((WEB / 'THREE-LICENSE.txt').read_bytes())
-    forecast_path = ROOT / 'state' / 'forecast.json'
-    forecast_bytes = forecast_path.read_bytes()
-    forecast = json.loads(forecast_bytes)
-    latest = forecast.get('latest') or {}
-    if (forecast.get('schema_version') != 1 or not latest.get('id')
-            or latest not in forecast.get('issued', []) or not forecast.get('backtest')):
-        sys.exit('次月展望缺少已發報的預測或歷史檢驗，停止發布')
-    (site / 'state').mkdir(exist_ok=True)
-    (site / 'state' / 'forecast.json').write_bytes(forecast_bytes)
-    (site / 'outlook').mkdir(exist_ok=True)
-    for asset in ('index.html', 'outlook.js', 'outlook.css'):
-        (site / 'outlook' / asset).write_bytes((ROOT / 'outlook' / asset).read_bytes())
 print(out, len(html))

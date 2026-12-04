@@ -231,12 +231,7 @@ def effective(rows, key, value):
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    mode = ap.add_mutually_exclusive_group()
-    mode.add_argument('--offline', action='store_true')
-    mode.add_argument('--forecast-sources-only', action='store_true', help='只向 EIA 查詢 WTI 日價、月價與 Brent 日價')
-    a = ap.parse_args()
-    fetch_names = {'wti_daily', 'wti_monthly', 'brent_daily'} if a.forecast_sources_only else set(SOURCES)
+    ap = argparse.ArgumentParser(); ap.add_argument('--offline', action='store_true'); a = ap.parse_args()
     nowdt = dt.datetime.now(TPE); now = nowdt.isoformat(timespec='seconds'); today = nowdt.date()
     logp = STATE / 'fetch_log.json'
     log = json.loads(logp.read_text(encoding='utf-8')) if logp.exists() else {}
@@ -244,7 +239,7 @@ def main():
     for name, spec in SOURCES.items():
         entry = log.setdefault(name, {})
         path = RAW / spec['file']
-        if not a.offline and name in fetch_names:
+        if not a.offline:
             entry['tried_at'] = now
             try:
                 body = get(spec['url'])
